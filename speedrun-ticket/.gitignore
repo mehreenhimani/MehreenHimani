@@ -1,0 +1,5 @@
+node_modules/
+dist/
+.npm-cache/
+# photo stays private; artwork comes from get-assets.mjs
+public/ticket/

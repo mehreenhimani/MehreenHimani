@@ -1,0 +1,43 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta http-equiv="Content-Security-Policy" content="connect-src 'self' ws: data: blob:"><!-- the page may not send anything to another website -->
+<title>My Speedrun ticket</title>
+<link rel="icon" href="data:,">
+<style>
+*{box-sizing:border-box;margin:0}
+html,body{height:100%;overflow:hidden;background:#050608}
+body{font:500 15px/1.5 system-ui,sans-serif;color:#c9cbd2;-webkit-font-smoothing:antialiased}
+#stage{position:fixed;inset:0;width:100%;height:100%;touch-action:none;cursor:grab;opacity:0;transition:opacity .9s ease-out}
+#stage:active{cursor:grabbing}
+.in #stage{opacity:1}
+#note{position:fixed;inset:0;display:grid;place-content:center;max-width:46ch;margin:auto;padding:24px;text-align:center}
+#note[hidden]{display:none}
+@media (prefers-reduced-motion:reduce){#stage{transition:none}}
+.export{position:fixed;top:50%;right:clamp(16px,3vw,40px);transform:translateY(-50%);display:grid;gap:10px;width:min(260px,34vw);padding:18px;border:1px solid rgba(255,255,255,.1);border-radius:20px;background:rgba(8,8,10,.86);backdrop-filter:blur(12px);opacity:0;transition:opacity .9s ease-out}
+.in .export{opacity:1}
+.export strong{color:#fff;font-size:14px;font-weight:600}
+.export small{color:rgba(255,255,255,.45);font-size:11px;line-height:1.4}
+.export small:empty{display:none}
+.export select{height:36px;padding:0 10px;border:1px solid rgba(255,255,255,.14);border-radius:10px;background:#111216;color:#e8e9ec;font:500 12px system-ui,sans-serif}
+.export button{height:38px;border-radius:999px;font:600 13px system-ui,sans-serif;cursor:pointer;transition:opacity .16s ease,transform .16s ease}
+.export button:active{transform:scale(.97)}
+.export .go{border:0;background:#fff;color:#050608}
+.export .still{border:1px solid rgba(255,255,255,.18);background:transparent;color:#e8e9ec}
+.export button:disabled,.export select:disabled{opacity:.5;cursor:default;transform:none}
+.export :focus-visible{outline:2px solid #fff;outline-offset:2px}
+.export progress{width:100%;height:4px;appearance:none;border:0;border-radius:2px;background:rgba(255,255,255,.12);overflow:hidden}
+.export progress::-webkit-progress-bar{background:rgba(255,255,255,.12)}
+.export progress::-webkit-progress-value{background:#fff}
+.export progress::-moz-progress-bar{background:#fff}
+@media (max-width:720px){.export{top:auto;bottom:12px;left:12px;right:12px;width:auto;transform:none;grid-template-columns:1fr 1fr}.export strong,.export small,.export select,.export progress{grid-column:1/-1}}
+</style>
+</head>
+<body>
+<canvas id="stage" aria-label="Your black metal Speedrun ticket, floating in the dark. Drag to turn it."></canvas>
+<p id="note" role="status">Building your ticket…</p>
+<script type="module" src="/src/main.js"></script>
+</body>
+</html>
