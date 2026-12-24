@@ -1,0 +1,54 @@
+{
+  "input": "Auditors match invoices to bank statements by hand during audit sampling.",
+  "replies": [
+    { "agent": "pm", "output": {
+      "message": "Audit teams lose time on manual document work. I suggest we make it faster with AI.",
+      "workflow": "Audit document processing",
+      "user": "Audit teams",
+      "problem": "Handling documents by hand is slow and mistakes slip through.",
+      "made_up_example": "An auditor has many invoices to look at." } },
+    { "agent": "engineer", "output": {
+      "message": "We can read the documents with AI, compare them, and have a person check the output.",
+      "approach": "AI reads the documents, finds matches and shows the results to the team for review.",
+      "steps": [
+        { "who": "AI", "action": "Read the documents" },
+        { "who": "AI", "action": "Find matches" },
+        { "who": "Person", "action": "Review the results" } ],
+      "signoff": { "who": "The audit team", "where": "At the end", "decides": "Whether it looks right" },
+      "main_risk": "The AI could make mistakes. People will check.",
+      "first_test": "Try it on some documents." } },
+    { "agent": "reviewer", "output": {
+      "message": "I'm sending this back. Swap 'audit' for 'insurance' and nothing changes. It never mentions the sample, the bank statement or what counts as a match, and 'the audit team, at the end' is not a sign-off.",
+      "one_workflow": { "pass": false, "note": "'Audit document processing' is a theme that covers dozens of workflows." },
+      "signoff": { "pass": false, "note": "No single person, step or decision is named." },
+      "specific": { "pass": false, "note": "It would read the same for any paperwork-heavy job." },
+      "fix_request": "Name the one matching workflow. Say what makes an invoice and a payment match. Name who signs off, at which step, and what they decide." } },
+    { "agent": "pm", "output": {
+      "message": "Fair. I've narrowed it to one job: tracing each sampled invoice to its payment on the bank statement. I've left out choosing the sample and writing the audit conclusion.",
+      "workflow": "Matching each invoice in the audit sample to its payment line on the client's bank statement",
+      "user": "The auditor testing the payment sample",
+      "problem": "For every sampled invoice, the auditor searches the bank statement for a payment with the same amount, supplier and a sensible date. Clean matches take up the same attention as odd ones, such as part payments or a supplier name the bank has shortened.",
+      "made_up_example": "Invoice INV-2041 from 'Birkenfeld Office Supplies' is for €4,820.00. The bank statement shows €4,820.00 to 'BIRKENF OFF SUPP' nine days later. The auditor has to decide whether they are the same." } },
+    { "agent": "engineer", "output": {
+      "message": "Most of this does not need AI. Rules can compare amounts and dates. AI helps with two things: reading invoice PDFs and judging shortened supplier names. Nothing enters the working paper until the auditor signs off.",
+      "approach": "AI reads the key fields from each sampled invoice. Rules look for bank lines with the same amount and a payment date within 60 days. AI then compares supplier names and explains each suggested match in one sentence.",
+      "steps": [
+        { "who": "AI", "action": "Read supplier, invoice number, amount and date from each sampled invoice" },
+        { "who": "Rules", "action": "Find bank lines with the same amount, dated within 60 days of the invoice" },
+        { "who": "AI", "action": "Compare supplier names and label each invoice Match, Unsure or No match, with a reason" },
+        { "who": "Person", "action": "The auditor opens each invoice beside its bank line and signs off or rejects the label" },
+        { "who": "Rules", "action": "Copy only signed-off results into the working paper, with name and time" } ],
+      "signoff": {
+        "who": "The auditor testing the sample",
+        "where": "Step 4, after the suggested matches and before anything enters the working paper",
+        "decides": "For each invoice, whether the bank line really is its payment. They see both documents and the AI's reason, and can accept, change or reject it." },
+      "main_risk": "Two invoices for the same amount could be matched to one payment. A rule marks any bank line used twice as Unsure.",
+      "first_test": "Use 20 made-up invoices and one made-up statement with 5 planted problems. Pass only if all 5 are labelled Unsure or No match." } },
+    { "agent": "reviewer", "output": {
+      "message": "Approved. It names one workflow, and the auditor signs off at step 4, before the working paper. The match rules and the shortened supplier name make it specific to audit sampling.",
+      "one_workflow": { "pass": true, "note": "Sampled invoice to bank statement line, and nothing else." },
+      "signoff": { "pass": true, "note": "The auditor decides on each invoice at step 4." },
+      "specific": { "pass": true, "note": "The match rules and risk only make sense for this job." },
+      "fix_request": "" } }
+  ]
+}

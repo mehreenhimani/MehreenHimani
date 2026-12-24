@@ -1,0 +1,107 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Pain point to brief</title>
+<style>
+  :root { color-scheme: light dark; --bg:#f6f7f9; --card:#fff; --ink:#1b2430; --soft:#5a6675; --line:#d9dee5; --main:#1f5f8b; --ok:#1d7044; --no:#a8441d; }
+  @media (prefers-color-scheme: dark) { :root { --bg:#12171d; --card:#1b222b; --ink:#e8ecf1; --soft:#a3afbd; --line:#333d49; --main:#7dbbe6; --ok:#74cc9b; --no:#f0a17d; } }
+  * { box-sizing: border-box; }
+  body { margin:0; background:var(--bg); color:var(--ink); font:16px/1.55 system-ui,sans-serif; }
+  main { max-width:760px; margin:auto; padding:32px 16px 64px; }
+  h1 { font-size:1.7rem; margin:0 0 4px; } h2 { font-size:1.2rem; margin:0; }
+  p { margin:8px 0; } .soft { color:var(--soft); font-size:.92rem; }
+  textarea { width:100%; min-height:110px; padding:12px; font:inherit; color:inherit; background:var(--card); border:1px solid var(--soft); border-radius:8px; resize:vertical; }
+  label { display:block; font-weight:600; margin:24px 0 6px; }
+  button { font:inherit; padding:9px 18px; border-radius:8px; border:1px solid var(--main); background:var(--main); color:var(--bg); font-weight:600; cursor:pointer; margin:8px 8px 0 0; }
+  button.plain { background:none; color:var(--main); } button:disabled { opacity:.5; cursor:default; }
+  :focus-visible { outline:3px solid var(--main); outline-offset:2px; }
+  .note { border:1px solid var(--line); background:var(--card); border-radius:8px; padding:10px 14px; margin-top:16px; }
+  .msg, .brief { background:var(--card); border:1px solid var(--line); border-radius:10px; padding:16px 18px; margin-top:16px; overflow-wrap:anywhere; }
+  .brief { border:2px solid var(--main); }
+  .head { display:flex; flex-wrap:wrap; gap:4px 12px; align-items:baseline; justify-content:space-between; }
+  .tag { font-size:.88rem; font-weight:600; color:var(--soft); } .ok { color:var(--ok); } .no { color:var(--no); }
+  dl { margin:12px 0 0; } dt { font-weight:600; font-size:.9rem; color:var(--soft); margin-top:10px; } dd { margin:0; }
+  ol,ul { margin:4px 0; padding-left:22px; }
+</style>
+</head>
+<body>
+<main>
+  <h1>Pain point to brief</h1>
+  <p class="soft">Three AI agents turn one pain point into one reviewed brief.</p>
+  <div class="note" id="mode">Checking for an API key…</div>
+  <form id="form">
+    <label for="text">Paste a pain point or job description</label>
+    <textarea id="text" maxlength="10000" aria-describedby="hint"></textarea>
+    <p class="soft" id="hint">Use made-up details only. Don't paste client names or real records.</p>
+    <button id="go">Run the agents</button><button type="button" class="plain" id="example">Use the example</button>
+  </form>
+  <div id="log" aria-live="polite"></div>
+</main>
+<script>
+const $ = (id) => document.getElementById(id);
+const names = { pm: "AI PM", engineer: "Engineer", reviewer: "Reviewer" };
+// All agent text goes in as plain text, never as HTML.
+function el(tag, cls, ...kids) { const n = document.createElement(tag); if (cls) n.className = cls; n.append(...kids); return n; }
+function list(rows) { return el("dl", "", ...rows.flatMap(([k, v]) => [el("dt", "", k), el("dd", "", v)])); }
+const steps = (s) => el("ol", "", ...s.map((x) => el("li", "", el("strong", "", x.who + ": "), x.action)));
+const signoff = (s) => `${s.who}. ${s.where}. ${s.decides}`.replace(/\.+(?=\.)/g, "");
+
+let example = "", working;
+fetch("/status").then((r) => r.json()).then((s) => {
+  example = s.example;
+  $("mode").textContent = s.live
+    ? "Real AI is on. Each run costs a little money, and the cost is shown at the end."
+    : "No API key found, so real AI is off. Only the example works, using scripted replies that show how the page behaves.";
+});
+$("example").onclick = () => { $("text").value = example; $("text").focus(); };
+
+function show(e) {
+  working?.remove();
+  if (e.type === "start") $("log").append(el("p", "tag", e.live ? "Live run with real AI" : "Scripted example, not real AI"));
+  if (e.type === "working") { working = el("p", "soft", `${names[e.agent]} is working…`); $("log").append(working); }
+  if (e.type === "error") $("log").append(el("div", "msg no", e.message));
+  if (e.type === "message") {
+    const o = e.output, card = el("section", "msg"); let tag = e.round === 2 ? "Second version" : "First version", cls = "tag", rows;
+    if (e.agent === "pm") rows = [["Workflow", o.workflow], ["Problem", o.problem]];
+    if (e.agent === "engineer") rows = [["Approach", o.approach], ["Sign-off", signoff(o.signoff)]];
+    if (e.agent === "reviewer") {
+      tag = e.approved ? "Approved" : e.sentBack ? "Sent back" : "Not approved"; cls += e.approved ? " ok" : " no";
+      rows = [["One workflow", o.one_workflow], ["Clear sign-off", o.signoff], ["Not generic", o.specific]].map(([k, c]) => [k, `${c.pass ? "Pass" : "Fail"}: ${c.note}`]);
+      if (o.fix_request && !e.approved) rows.push(["What must change", o.fix_request]);
+    }
+    card.append(el("div", "head", el("h2", "", names[e.agent]), el("span", cls, tag)), el("p", "", o.message), list(rows));
+    $("log").append(card);
+  }
+  if (e.type === "done") {
+    const b = e.brief;
+    $("log").append(el("section", "brief",
+      el("div", "head", el("h2", "", "The brief"), el("span", "tag " + (e.approved ? "ok" : "no"), e.approved ? "Approved by the reviewer agent" : "Not approved: still needs work")),
+      list([["Workflow", b.workflow], ["Who does it today", b.user], ["Problem", b.problem], ["Made-up example", b.made_up_example], ["AI approach", b.approach], ["Steps", steps(b.steps)], ["Where a person signs off", signoff(b.signoff)], ["Main risk", b.main_risk], ["First test", b.first_test]])));
+    if (e.cost) $("log").append(el("p", "soft", `This run cost about $${e.cost.toFixed(2)}.`));
+  }
+}
+
+$("form").onsubmit = async (event) => {
+  event.preventDefault();
+  $("log").replaceChildren(); $("go").disabled = true;
+  let finished = false;
+  const handle = (line) => { if (!line) return; const e = JSON.parse(line); finished ||= e.type === "done" || e.type === "error"; show(e); };
+  try {
+    const res = await fetch("/run", { method: "POST", headers: { "content-type": "application/json" }, body: JSON.stringify({ text: $("text").value }) });
+    const reader = res.body.pipeThrough(new TextDecoderStream()).getReader();
+    let rest = "";
+    for (;;) {
+      const { value, done } = await reader.read();
+      if (done) break;
+      const lines = (rest + value).split("\n"); rest = lines.pop();
+      lines.forEach(handle);
+    }
+  } catch { /* reported below */ }
+  if (!finished) show({ type: "error", message: "The run stopped early. Check that the program is still running, then try again." });
+  $("go").disabled = false;
+};
+</script>
+</body>
+</html>
