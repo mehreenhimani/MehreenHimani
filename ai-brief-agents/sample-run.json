@@ -25,7 +25,8 @@
       "signoff": { "pass": false, "note": "No single person, step or decision is named." },
       "specific": { "pass": false, "note": "It would read the same for any paperwork-heavy job." },
       "consistent": { "pass": true, "note": "The steps are vague, but none contradicts another." },
-      "fix_request": "Name the one matching workflow. Say what makes an invoice and a payment match. Name who signs off, at which step, and what they decide." } },
+      "fix_request": "Name the one matching workflow. Say what makes an invoice and a payment match. Name who signs off, at which step, and what they decide.",
+      "problem_in_plain_words": "The brief doesn't say which task it covers or who checks the result." } },
     { "agent": "pm", "output": {
       "message": "Fair. I've narrowed it to one job: tracing each sampled invoice to its payment on the bank statement. I've left out choosing the sample and writing the audit conclusion.",
       "workflow": "Matching each invoice in the audit sample to its payment line on the client's bank statement",
@@ -55,6 +56,7 @@
       "signoff": { "pass": true, "note": "The auditor decides on each invoice at step 4." },
       "specific": { "pass": true, "note": "The match rules and risk only make sense for this job." },
       "consistent": { "pass": true, "note": "The example passes through all five steps as written." },
-      "fix_request": "" } }
+      "fix_request": "",
+      "problem_in_plain_words": "" } }
   ]
 }

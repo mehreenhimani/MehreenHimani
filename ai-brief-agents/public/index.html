@@ -27,6 +27,8 @@
   ol,ul { margin:4px 0; padding-left:22px; }
   [hidden] { display:none !important; }
   summary { cursor:pointer; font-weight:600; font-size:1.2rem; margin-top:32px; padding:6px 0; }
+  .how > summary { font-size:1rem; margin-top:16px; padding:12px 0; color:var(--main); }
+  .stop { border-left:4px solid var(--no); }
   .saved { border:2px dashed var(--soft); }
   .warn { border-left:4px solid var(--main); }
   #log { scroll-margin-top:12px; } #log.busy { min-height:100vh; }
@@ -123,10 +125,14 @@ function show(e, log = $("log")) {
   }
   if (e.type === "done") {
     const b = e.brief;
+    // The brief goes first. The agents' messages move below it, closed until tapped.
+    const how = el("details", "how", el("summary", "", "See how the agents worked"), ...log.querySelectorAll(":scope > .msg"));
+    if (!e.approved) log.append(el("div", "note stop", el("strong", "", "The reviewer found a problem that still needs fixing. The app is working."), e.problem ? el("p", "", `The problem: ${e.problem}`) : ""));
     log.append(el("section", "brief",
       el("div", "head", el("h2", "", "The brief"), el("span", "tag " + (e.approved ? "ok" : "no"), e.approved ? "Approved by the reviewer agent" : "Not approved: still needs work")),
       list([["Workflow", b.workflow], ["Who does it today", b.user], ["Problem", b.problem], ["Made-up example", b.made_up_example], ["AI approach", b.approach], ["Steps", steps(b.steps)], ["Where a person signs off", signoff(b.signoff)], ["Main risk", b.main_risk], ["First test", b.first_test]])));
     if (e.cost) log.append(el("p", "soft", `This run cost about $${e.cost.toFixed(2)}.`));
+    log.append(how);
   }
 }
 
@@ -149,6 +155,7 @@ $("form").onsubmit = async (event) => {
   } catch { /* reported below */ }
   if (!finished) show({ type: "error", message: "The run stopped early. Check your connection, then try again." });
   $("go").disabled = false; $("log").className = "";
+  $("log").scrollIntoView(); // the messages have moved, so go back to the top of the result
   refresh();
 };
 </script>

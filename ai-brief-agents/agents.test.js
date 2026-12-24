@@ -24,6 +24,7 @@ test("a good brief is approved without being sent back", async () => {
   const { order, done } = await run(load().replies.slice(3));
   assert.deepEqual(order, ["pm", "engineer", "reviewer"]);
   assert.equal(done.approved, true);
+  assert.equal("problem" in done, false);
 });
 
 test("a brief that is still generic stops after one send-back, marked not approved", async () => {
@@ -31,6 +32,7 @@ test("a brief that is still generic stops after one send-back, marked not approv
   const { order, done } = await run([...generic, ...generic]);
   assert.equal(order.length, 6);
   assert.equal(done.approved, false);
+  assert.equal(done.problem, "The brief doesn't say which task it covers or who checks the result.");
 });
 
 test("a blank sign-off is sent back even if the reviewer passes it", async () => {
@@ -65,4 +67,5 @@ test("a contradiction that is still there after one send-back is not approved", 
   const { order, done } = await run([...flawed, ...flawed]);
   assert.equal(order.length, 6);
   assert.equal(done.approved, false);
+  assert.equal(done.problem, contradiction); // no plain wording given, so the first problem is shown
 });

@@ -65,6 +65,7 @@ Be strict, but do not fail a check just to look thorough. If any check fails, us
       specific: check,
       consistent: check,
       fix_request: z.string(),
+      problem_in_plain_words: z.string().describe("If any check fails: the one most important problem, in one short everyday sentence of at most 25 words, for a reader who has not seen the steps. No step numbers. Otherwise empty"),
     }),
   },
 };
@@ -106,6 +107,12 @@ export function scriptedCaller(replies) {
   };
 }
 
+// The one problem shown on the page when a brief is not approved.
+function mainProblem(review) {
+  const failed = [review.one_workflow, review.signoff, review.specific, review.consistent].find((c) => !c.pass);
+  return [review.problem_in_plain_words, review.contradictions[0], failed?.note].find((text) => text?.trim())?.trim() ?? "";
+}
+
 // PM -> engineer -> reviewer. The reviewer can send the brief back once, never twice.
 export async function runBrief(text, call, emit, signal) {
   let cost = 0;
@@ -144,7 +151,7 @@ export async function runBrief(text, call, emit, signal) {
     const sentBack = !approved && round === 1;
     emit({ type: "message", agent: "reviewer", round, output: review, approved, sentBack });
     if (!sentBack) {
-      emit({ type: "done", brief, approved, cost });
+      emit({ type: "done", brief, approved, cost, ...(approved ? {} : { problem: mainProblem(review) }) });
       return;
     }
     feedback = { previous_brief: brief, reviewer_feedback: review };

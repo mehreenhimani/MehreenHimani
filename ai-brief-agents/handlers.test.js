@@ -143,7 +143,8 @@ test("the saved example matches what the agents produce", () => {
   const saved = JSON.parse(readFileSync(new URL("./public/example.json", import.meta.url), "utf8"));
   const messages = saved.events.filter((e) => e.type === "message");
   assert.deepEqual(messages.map((e) => e.agent), ["pm", "engineer", "reviewer", "pm", "engineer", "reviewer"]);
-  for (const e of messages) AGENTS[e.agent].schema.parse(e.output);
+  // The example was recorded before the reviewer also gave the problem in plain words.
+  for (const e of messages) AGENTS[e.agent].schema.parse(e.agent === "reviewer" ? { problem_in_plain_words: "", ...e.output } : e.output);
   assert.equal(messages[2].sentBack, true);
   assert.equal(saved.events.at(-1).approved, true);
 });
