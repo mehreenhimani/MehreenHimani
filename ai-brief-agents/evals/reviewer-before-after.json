@@ -1,0 +1,77 @@
+{
+ "input": "Auditors match invoices to bank statements by hand during audit sampling.",
+ "brief": {
+  "workflow": "Matching each sampled invoice to its payment line on the client's bank statement during audit sampling",
+  "user": "The auditor who tests the sampled invoices",
+  "problem": "The auditor takes each sampled invoice and searches the bank statement by hand for the matching payment. This is repeated for every invoice in the sample. It can be hard when the amount, date or payee name on the statement does not line up exactly with the invoice.",
+  "made_up_example": "Invoice INV-0417 from the invented supplier Maple Fern Supplies is for 1,240.00, dated 3 March. The bank statement has no line for 1,240.00. It shows one payment of 1,890.00 on 28 March to \"MFS LTD\". The auditor has to work out by hand that this payment also covers a second invoice, INV-0422, for 650.00.",
+  "approach": "Turn the sampled invoices and bank statements into two simple tables, then let ordinary rules find the clear matches. Use AI only to read documents that are not already structured data, and to suggest matches for unclear payee names or combined payments. Rules recheck the sums on every AI suggestion. The auditor sees the evidence and decides every match.",
+  "steps": [
+   {
+    "who": "AI",
+    "action": "Read each sampled invoice and bank statement into a table: invoice number, payee, amount, date, and page reference. Skip this step for files that already arrive as structured data."
+   },
+   {
+    "who": "Rules",
+    "action": "Check the tables. Statement opening balance plus and minus all lines must equal the closing balance. Flag missing fields, unreadable values and duplicate invoice numbers for a person to correct against the source document."
+   },
+   {
+    "who": "Rules",
+    "action": "Propose a match when the amount is equal, the payee name or invoice number agrees, and the payment falls inside the date window set by the audit team. If more than one line fits, mark the invoice as unclear. Also list groups of invoices from the same supplier that add up to one payment."
+   },
+   {
+    "who": "AI",
+    "action": "For unclear invoices only, suggest likely matches and give a short reason, such as 'MFS LTD' may be Maple Fern Supplies. Rules then recheck the amounts and dates and block any payment from being used twice. If nothing fits, show 'no match found'."
+   },
+   {
+    "who": "Person",
+    "action": "The auditor testing the sample reviews every proposed match and every 'no match found' beside the source pages, then accepts, rejects or changes each one and signs off under their own name."
+   },
+   {
+    "who": "Rules",
+    "action": "Save only the signed-off results to the audit working papers, with the auditor's name, the date, the evidence links and any changes made."
+   }
+  ],
+  "signoff": {
+   "who": "The named auditor who tests the sampled invoices",
+   "where": "Step 5, after all matches are proposed and before step 6 saves anything to the working papers",
+   "decides": "They see the invoice, the bank line, any difference in amount, date or name, and whether a rule or the AI proposed the match. They decide whether the payment supports the invoice, whether to ask the client for more evidence, or whether to record it as unmatched."
+  },
+  "main_risk": "The AI suggests a believable but wrong match, such as linking 'MFS LTD' to the wrong supplier, and the auditor accepts it too quickly. The sum checks catch wrong amounts, but not a wrong payee with the right amount. To catch that, AI suggestions are clearly labelled, name differences are highlighted, and the auditor must record a reason before accepting one at step 5.",
+  "first_test": "Make up 20 invoices and one bank statement with a known answer key: 10 exact matches, 4 with different payee names, 4 paid in two combined payments (including INV-0417 for 1,240.00 and INV-0422 for 650.00, paid as 1,890.00 to 'MFS LTD'), and 2 with no payment. Pass mark: all 10 exact matches are correct, at least 6 of the 8 harder ones are proposed correctly, the other harder ones are shown as 'no match found', both unpaid invoices show 'no match found', and there are no wrong matches."
+ },
+ "before": {
+  "approved": true,
+  "message": "All three checks pass. The brief covers one task, has a clear sign-off, and fits audit work closely. The sums hold: 1,240.00 plus 650.00 is 1,890.00, and the test adds up to 20 invoices. One optional tidy-up: step 4 blocks any payment from being used twice, but a combined payment covers two invoices. Say instead that the invoices matched to a payment must not add up to more than that payment."
+ },
+ "after": {
+  "approved": false,
+  "example_walkthrough": "Step 1: INV-0417 (1,240.00) and the 1,890.00 \"MFS LTD\" line go into tables. INV-0422 is read only if it was also sampled, which the brief does not say. Step 2: nothing is flagged. Step 3: no line equals 1,240.00, so no match is proposed. If INV-0422 is in the table, the two invoices are listed as a group adding up to 1,890.00. Neither is marked unclear, because that needs more than one fitting line. Step 4: it takes unclear invoices only, so both are skipped. If they did get in, the \"used twice\" block would stop the payment covering both. Step 5: the auditor gets no proposed match for INV-0417 and no \"no match found\". Step 6: nothing correct is saved.",
+  "contradictions": [
+   "Step 3 marks an invoice unclear only when more than one line fits, so INV-0417, with no fitting line, never reaches the AI in step 4.",
+   "The same rule in step 3 keeps the first test's 4 invoices with different payee names away from step 4, although the approach says AI handles unclear names.",
+   "Step 4 blocks any payment from being used twice, so the 1,890.00 payment cannot cover both INV-0417 and INV-0422.",
+   "Step 1 reads only sampled invoices, but the example never says INV-0422 is in the sample, so step 3 may not have it to build the group.",
+   "Step 5 lets the auditor only accept, reject or change a match, but the sign-off also lets them ask the client for more evidence.",
+   "The main risk says the auditor must record a reason before accepting an AI suggestion at step 5, but step 5 lets them accept without one."
+  ],
+  "message": "The workflow, sign-off and detail are good. The brief fails on consistency because its own example breaks the steps. INV-0417 has no fitting line, so step 3 never marks it unclear and step 4 skips it. The \"used twice\" block would also stop one payment covering two invoices. Step 5 does not match the sign-off or the main risk. Engineer, please fix steps 3, 4 and 5. AI PM, please say INV-0422 is in the sample.",
+  "one_workflow": {
+   "pass": true,
+   "note": "It names one workflow: matching each sampled invoice to its payment line on the client's bank statement."
+  },
+  "signoff": {
+   "pass": true,
+   "note": "It names the auditor testing the sample, places sign-off at step 5 before anything is saved, and says what they decide."
+  },
+  "specific": {
+   "pass": true,
+   "note": "The sampled invoices, bank lines, combined payment and working papers tie it to audit sampling, so it would not survive a swap to another job."
+  },
+  "consistent": {
+   "pass": false,
+   "note": "Steps 3 and 4 skip or block the brief's own example, and step 5 does not match the sign-off or the main risk."
+  },
+  "fix_request": "1. Step 3: mark an invoice unclear when no line fits or more than one line fits. Send these invoices, and every listed group, to step 4. 2. Step 4: replace the \"used twice\" block. Let one payment cover several invoices only when their amounts add up exactly to that payment, and block any other reuse. 3. Example: say that INV-0422 is also in the sample. 4. Step 5: add \"ask the client for more evidence\" as a choice, and say that the item stays open and unsaved until the auditor signs it off. 5. Step 5: say the auditor must record a reason before accepting any AI suggestion."
+ }
+}

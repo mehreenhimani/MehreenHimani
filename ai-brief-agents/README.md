@@ -2,11 +2,13 @@
 
 Paste a pain point or job description. An AI PM picks one problem, an engineer proposes the AI approach, and a reviewer checks the brief. The reviewer can send it back once. If it still fails, the brief is marked "Not approved".
 
-It runs only on your computer. Use made-up data only: with a key added, the text you paste is sent to Anthropic's Claude API.
+The reviewer takes the brief's own example through every step. If any step contradicts another or would fail the example, the brief goes back.
+
+Use made-up data only: with a key added, the text you paste is sent to Anthropic's Claude API. On your computer, only you can open the page.
 
 ## Start it
 
-You need [Node.js](https://nodejs.org) 20.12 or newer. In a terminal, inside this folder:
+You need [Node.js](https://nodejs.org) 22. In a terminal, inside this folder:
 
 ```bash
 npm install
@@ -16,7 +18,7 @@ npm install
 npm start
 ```
 
-Open http://localhost:3000. Without a key, only the example works, using scripted replies.
+Open http://localhost:3000. Without a key, you can read the saved example but not start a run.
 
 ## Use real AI
 
@@ -36,4 +38,26 @@ Open http://localhost:3000. Without a key, only the example works, using scripte
 npm test
 ```
 
-The tests use scripted replies. They check the order of work and the one-time send-back, not the quality of the AI's answers.
+The tests use a fake AI and a fake database, so they cost nothing. They check the order of work, the send-back rules, access codes, run limits and refusals. They don't check the quality of the AI's answers.
+
+[Reviewer: before and after](evals/reviewer-before-after.md) shows what changed when the reviewer was made stricter.
+
+## Public version
+
+The public version runs on Vercel, with run counts in an Upstash Redis database.
+
+- **Without an access code,** visitors can only read a saved example. It makes no AI call.
+- **With a code,** a tester gets 3 real runs. All codes together get 20. A run counts as soon as it starts, even if it fails.
+- **If a count can't be read or saved,** the run is refused.
+- **A run stops itself after 280 seconds,** because Vercel allows 300.
+- **What testers type isn't saved** by this app. It is sent to Anthropic's Claude API.
+
+Vercel's private settings (environment variables) hold everything secret:
+
+| Name | What it is |
+|---|---|
+| `ANTHROPIC_API_KEY` | The Claude API key |
+| `ACCESS_CODES` | Codes as `name:CODE`, separated by commas. Each code needs at least 12 letters or numbers |
+| `KV_REST_API_URL`, `KV_REST_API_TOKEN` | Added automatically when Upstash is connected |
+
+The laptop version needs no access code, because only that computer can open it.

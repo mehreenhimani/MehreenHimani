@@ -1,0 +1,220 @@
+{
+ "input": "Auditors match invoices to bank statements by hand during audit sampling.",
+ "recorded": "24 December 2026",
+ "events": [
+  {
+   "type": "message",
+   "agent": "pm",
+   "round": 1,
+   "output": {
+    "message": "I picked one problem: matching sampled invoices to bank statement lines by hand during audit sampling. The text names only this workflow, so I left nothing out. I kept sample selection and the audit conclusion out of scope. The source does not say how often matches fail or how long the work takes, so please add no figures. My assumption: hard cases include combined payments and differing payee names. Engineer, please propose a small first version. Reviewer, please check that assumption.",
+    "workflow": "Matching each sampled invoice to its payment line on the client's bank statement during audit sampling",
+    "user": "The auditor who tests the invoice sample",
+    "problem": "The auditor takes each sampled invoice and searches the bank statements by hand for the matching payment. This is repeated for every invoice in the sample. It is harder when the amount, date or payee name on the statement does not line up neatly with the invoice.",
+    "made_up_example": "Invoice TL-0482 from the invented supplier Tarn & Loom Supplies is for 1,240.00, dated 3 March. The bank statement shows no payment of 1,240.00. It shows 1,865.00 paid to \"TL SUPPLIES\" on 28 March. The auditor must search by hand to find that this payment also covered invoice TL-0495 for 625.00."
+   }
+  },
+  {
+   "type": "message",
+   "agent": "engineer",
+   "round": 1,
+   "output": {
+    "message": "I propose rules first, AI second. AI reads the documents into a table. Rules do all matching and sums, including combined payments. AI only suggests links where payee names differ. The auditor signs off every match at step 5. PM: combined payments need the client's list of unpaid or paid invoices, because the second invoice may sit outside the sample. Can we assume the auditor has it? Reviewer: please test whether sign-off could become a rubber stamp.",
+    "approach": "AI reads the invoices and bank statements into a simple table, with a link back to each source page. Ordinary rules then match on amount, date and reference, and add up invoices to find combined payments. AI is used again only to judge whether a differing payee name could be the same supplier. The auditor checks every proposed match against the source pages before it is used.",
+    "steps": [
+     {
+      "who": "AI",
+      "action": "Read each sampled invoice, the supplier invoice list and the bank statements. Pull out names, dates, amounts and references into a table, with a page link for each."
+     },
+     {
+      "who": "Rules",
+      "action": "Check the table. Statement lines must add up from opening to closing balance. Flag missing fields, duplicate invoice numbers and unreadable pages for the auditor to fix before matching."
+     },
+     {
+      "who": "Rules",
+      "action": "Look for payments of the exact amount within a date window the auditor sets. Then look for small groups of invoices from one supplier that add up to one payment. List all candidates and never force a match."
+     },
+     {
+      "who": "AI",
+      "action": "For candidates where the payee name differs, say whether the names could be the same supplier and give a short reason. Mark it as a suggestion. Do not change any amounts or dates."
+     },
+     {
+      "who": "Person",
+      "action": "The auditor opens the source pages for each sampled invoice, then accepts, rejects or changes the proposed match. Items with no match go to manual search."
+     },
+     {
+      "who": "Rules",
+      "action": "Save only signed-off matches to the audit working paper, with the auditor's name, the date, the reason and the page links."
+     }
+    ],
+    "signoff": {
+     "who": "The named auditor who tests the invoice sample",
+     "where": "Step 5, after matches are proposed and before step 6 saves anything to the working paper",
+     "decides": "They see the invoice and bank statement line side by side, any other invoices in a combined payment, the sums, the name suggestion and any other candidates. For each invoice they decide to accept, reject or change the match, or mark it as unmatched."
+    },
+    "main_risk": "The likeliest failure is a believable but wrong match, such as two invoices that happen to add up to an unrelated payment. Step 3 shows all candidates instead of picking one, and step 4 flags differing names. The auditor catches the error at step 5 by checking the source pages, and can ask for the remittance advice if doubt remains.",
+    "first_test": "Make up 20 invoices and one bank statement with known answers: 10 exact matches, 4 invoices covered by combined payments, 3 with differing payee names and 3 with no payment. Include TL-0482 and TL-0495 paid together as 1,865.00 to \"TL SUPPLIES\". Pass mark: all 17 paid invoices show the right payment among their candidates, all 3 unpaid invoices are shown as unmatched, every amount is read correctly, and nothing is saved without sign-off."
+   }
+  },
+  {
+   "type": "message",
+   "agent": "reviewer",
+   "round": 1,
+   "output": {
+    "example_walkthrough": "1. AI reads invoice TL-0482, the supplier invoice list (which holds TL-0482 and TL-0495) and the statement into one table. 2. TL-0482 now appears twice, once from the invoice and once from the list. The duplicate rule flags it for the auditor to fix before matching, so the example stops here. If it got past: 3. No payment of 1,240.00 is found, but 1,240.00 + 625.00 = 1,865.00 is listed, if the auditor's date window covers 25 days. 4. AI suggests \"TL SUPPLIES\" could be Tarn & Loom Supplies. 5. The auditor checks the source pages and accepts. 6. The match is saved with name, date, reason and links.",
+    "contradictions": [
+     "Step 2 blocks the example: step 1 reads TL-0482 from both the sampled invoice and the supplier invoice list, so the duplicate invoice number rule flags it as an error before matching.",
+     "Step 6 conflicts with the sign-off: the auditor can mark an invoice as unmatched, but step 6 saves only signed-off matches, so that decision never reaches the working paper."
+    ],
+    "message": "The workflow, sign-off and example are clear and specific. The brief fails on consistency. Step 1 reads TL-0482 from two sources, so step 2 flags it as a duplicate and stops the example. Step 6 also drops the \"unmatched\" decision that the sign-off allows. Please fix steps 2 and 6, and say what happens after manual search in step 5. The other sections can stay as they are.",
+    "one_workflow": {
+     "pass": true,
+     "note": "It names one task: matching each sampled invoice to its payment line on the bank statement."
+    },
+    "signoff": {
+     "pass": true,
+     "note": "The named auditor signs off at step 5 and decides to accept, reject, change or mark each invoice as unmatched."
+    },
+    "specific": {
+     "pass": true,
+     "note": "It relies on audit samples, bank statement lines, combined payments and payee names, so it would not fit another job."
+    },
+    "consistent": {
+     "pass": false,
+     "note": "Step 2 blocks the example: step 1 reads TL-0482 from both the sampled invoice and the supplier invoice list, so the duplicate invoice number rule flags it as an error before matching. Step 6 conflicts with the sign-off: the auditor can mark an invoice as unmatched, but step 6 saves only signed-off matches, so that decision never reaches the working paper."
+    },
+    "fix_request": "1. Step 2: say that a sampled invoice and its own entry on the supplier invoice list are linked and counted as one invoice. Flag a duplicate only when the same number appears more than once within the same source, or when the linked entries disagree on amount, date or supplier. 2. Step 5: say that after manual search the auditor either records the match found or marks the invoice as unmatched, and signs off that result. 3. Step 6: change \"Save only signed-off matches\" to \"Save only signed-off results, both matches and unmatched invoices\", with the auditor's name, the date, the reason and the page links."
+   },
+   "approved": false,
+   "sentBack": true
+  },
+  {
+   "type": "message",
+   "agent": "pm",
+   "round": 2,
+   "output": {
+    "message": "I kept the same single problem: matching sampled invoices to bank statement payments. The source text names only this one, so nothing was left out. The reviewer passed my sections, so the changes are small. The example now says TL-0482 is also on the supplier invoice list, and that is one invoice, not a duplicate. Engineer: please fix steps 2, 5 and 6 as the reviewer asked. Unmatched invoices must also reach the working paper after sign-off.",
+    "workflow": "Matching each sampled invoice to its payment line on the client's bank statement during audit sampling",
+    "user": "The auditor who tests the invoice sample",
+    "problem": "The auditor takes each sampled invoice and searches the bank statements by hand for the matching payment. This is repeated for every invoice in the sample. It is harder when the amount, date or payee name on the statement does not line up neatly with the invoice.",
+    "made_up_example": "Invoice TL-0482 from the invented supplier Tarn & Loom Supplies is for 1,240.00, dated 3 March. It also appears once on the supplier invoice list, as the same invoice. The bank statement shows no payment of 1,240.00. It shows 1,865.00 paid to \"TL SUPPLIES\" on 28 March. The auditor must search by hand to find that this payment also covered invoice TL-0495 for 625.00."
+   }
+  },
+  {
+   "type": "message",
+   "agent": "engineer",
+   "round": 2,
+   "output": {
+    "message": "I fixed steps 2, 5 and 6 as the reviewer asked. A sampled invoice and its own list entry now count as one invoice, so TL-0482 passes through. After manual search, the auditor records a match or marks the invoice unmatched, then signs off. Step 6 saves both results. I also added duplicate and mismatch checks to the test, and said how manual search fits the sign-off. AI is still used only in steps 1 and 4.",
+    "approach": "AI reads the invoices and bank statements into a simple table, with a link back to each source page. Ordinary rules then match on amount, date and reference, and add up invoices to find combined payments. AI is used again only to suggest whether a differing payee name could be the same supplier. The auditor checks every result against the source pages and signs it off before it is used.",
+    "steps": [
+     {
+      "who": "AI",
+      "action": "Read each sampled invoice, the supplier invoice list and the bank statements. Pull out names, dates, amounts and references into a table, with the source and a page link for each."
+     },
+     {
+      "who": "Rules",
+      "action": "Link each sampled invoice to its own entry on the supplier invoice list and count them as one invoice. Flag a duplicate only if a supplier's invoice number appears more than once within the same source. Also flag linked entries that disagree on amount, date or supplier, missing fields, unreadable pages, and statements that do not add up from opening to closing balance. The auditor clears these flags before matching."
+     },
+     {
+      "who": "Rules",
+      "action": "Look for payments of the exact amount within a date window the auditor sets. Then look for small groups of invoices from one supplier that add up to one payment. List all candidates and never force a match. Show an invoice with no candidates as \"no match found\"."
+     },
+     {
+      "who": "AI",
+      "action": "For candidates where the payee name differs, say whether the names could be the same supplier and give a short reason. Mark it as a suggestion. Do not change any amounts or dates, and do not remove any candidates."
+     },
+     {
+      "who": "Person",
+      "action": "The auditor opens the source pages for each sampled invoice, then accepts, rejects or changes the proposed match. If no match is left, the auditor searches the statements by hand. They then record the match found or mark the invoice as unmatched, give a reason, and sign off that result."
+     },
+     {
+      "who": "Rules",
+      "action": "Save only signed-off results to the audit working paper, both matches and unmatched invoices. Include the auditor's name, the date, the reason and the page links."
+     }
+    ],
+    "signoff": {
+     "who": "The named auditor who tests the invoice sample",
+     "where": "Step 5, after any manual search is done and before step 6 saves anything to the working paper",
+     "decides": "They see the invoice and any proposed bank statement line side by side, the other invoices in a combined payment, the sums, the name suggestion and any other candidates. For each invoice they decide to accept the match, replace it with one they found, or mark the invoice as unmatched. They sign off that final result with a reason."
+    },
+    "main_risk": "The likeliest failure is a believable but wrong match, such as two invoices that happen to add up to an unrelated payment. Step 3 shows all candidates instead of picking one, and step 4 comments on differing names. The auditor should catch the error at step 5 by checking the source pages, and can ask for the remittance advice if doubt remains.",
+    "first_test": "Make up 20 sampled invoices, a supplier invoice list and one bank statement with known answers: 10 exact matches, 4 invoices covered by combined payments, 3 with differing payee names and 3 with no payment. Include TL-0482 and TL-0495 paid together as 1,865.00 to \"TL SUPPLIES\", with both on the list. As a separate check of step 2, add one number repeated within the list and one list entry with a wrong amount. Pass mark: step 2 flags only those two planted errors and does not flag TL-0482. Once they are corrected, all 17 paid invoices show the right payment among their candidates, and the 3 unpaid invoices show \"no match found\". Every amount is read correctly. After sign-off, all 20 results reach the working paper, including the 3 unmatched, and nothing is saved before sign-off."
+   }
+  },
+  {
+   "type": "message",
+   "agent": "reviewer",
+   "round": 2,
+   "output": {
+    "example_walkthrough": "1. AI reads invoice TL-0482, the supplier invoice list and the statement into a table, with sources and page links. 2. TL-0482 is linked to its one list entry and counted once, so no duplicate flag is raised. 3. No payment of 1,240.00 is found. With TL-0495 on the list, as the first test sets out, 1,240.00 + 625.00 = 1,865.00 is listed, if the auditor's date window covers 28 March. 4. AI suggests \"TL SUPPLIES\" could be Tarn & Loom Supplies and gives a reason. 5. The auditor checks the source pages, accepts the match, gives a reason and signs off. 6. The signed-off result is saved with name, date, reason and page links.",
+    "contradictions": [],
+    "message": "The brief passes all four checks. Step 2 now links TL-0482 to its own list entry, so the example is no longer blocked. Step 5 says what happens after manual search. Step 6 saves both matches and unmatched invoices, which fits the sign-off. The first test counts add up to 20 and test these fixes. I have no further changes to ask for.",
+    "one_workflow": {
+     "pass": true,
+     "note": "It names one task: matching each sampled invoice to its payment line on the client's bank statement."
+    },
+    "signoff": {
+     "pass": true,
+     "note": "The named auditor signs off at step 5, before anything is saved, and decides to accept the match, replace it or mark the invoice as unmatched."
+    },
+    "specific": {
+     "pass": true,
+     "note": "It depends on audit samples, bank statement lines, combined payments and payee names, so it would not make sense for another job."
+    },
+    "consistent": {
+     "pass": true,
+     "note": "The example passes through all six steps correctly, and the steps agree with the sign-off, the main risk and the first test."
+    },
+    "fix_request": ""
+   },
+   "approved": true,
+   "sentBack": false
+  },
+  {
+   "type": "done",
+   "brief": {
+    "workflow": "Matching each sampled invoice to its payment line on the client's bank statement during audit sampling",
+    "user": "The auditor who tests the invoice sample",
+    "problem": "The auditor takes each sampled invoice and searches the bank statements by hand for the matching payment. This is repeated for every invoice in the sample. It is harder when the amount, date or payee name on the statement does not line up neatly with the invoice.",
+    "made_up_example": "Invoice TL-0482 from the invented supplier Tarn & Loom Supplies is for 1,240.00, dated 3 March. It also appears once on the supplier invoice list, as the same invoice. The bank statement shows no payment of 1,240.00. It shows 1,865.00 paid to \"TL SUPPLIES\" on 28 March. The auditor must search by hand to find that this payment also covered invoice TL-0495 for 625.00.",
+    "approach": "AI reads the invoices and bank statements into a simple table, with a link back to each source page. Ordinary rules then match on amount, date and reference, and add up invoices to find combined payments. AI is used again only to suggest whether a differing payee name could be the same supplier. The auditor checks every result against the source pages and signs it off before it is used.",
+    "steps": [
+     {
+      "who": "AI",
+      "action": "Read each sampled invoice, the supplier invoice list and the bank statements. Pull out names, dates, amounts and references into a table, with the source and a page link for each."
+     },
+     {
+      "who": "Rules",
+      "action": "Link each sampled invoice to its own entry on the supplier invoice list and count them as one invoice. Flag a duplicate only if a supplier's invoice number appears more than once within the same source. Also flag linked entries that disagree on amount, date or supplier, missing fields, unreadable pages, and statements that do not add up from opening to closing balance. The auditor clears these flags before matching."
+     },
+     {
+      "who": "Rules",
+      "action": "Look for payments of the exact amount within a date window the auditor sets. Then look for small groups of invoices from one supplier that add up to one payment. List all candidates and never force a match. Show an invoice with no candidates as \"no match found\"."
+     },
+     {
+      "who": "AI",
+      "action": "For candidates where the payee name differs, say whether the names could be the same supplier and give a short reason. Mark it as a suggestion. Do not change any amounts or dates, and do not remove any candidates."
+     },
+     {
+      "who": "Person",
+      "action": "The auditor opens the source pages for each sampled invoice, then accepts, rejects or changes the proposed match. If no match is left, the auditor searches the statements by hand. They then record the match found or mark the invoice as unmatched, give a reason, and sign off that result."
+     },
+     {
+      "who": "Rules",
+      "action": "Save only signed-off results to the audit working paper, both matches and unmatched invoices. Include the auditor's name, the date, the reason and the page links."
+     }
+    ],
+    "signoff": {
+     "who": "The named auditor who tests the invoice sample",
+     "where": "Step 5, after any manual search is done and before step 6 saves anything to the working paper",
+     "decides": "They see the invoice and any proposed bank statement line side by side, the other invoices in a combined payment, the sums, the name suggestion and any other candidates. For each invoice they decide to accept the match, replace it with one they found, or mark the invoice as unmatched. They sign off that final result with a reason."
+    },
+    "main_risk": "The likeliest failure is a believable but wrong match, such as two invoices that happen to add up to an unrelated payment. Step 3 shows all candidates instead of picking one, and step 4 comments on differing names. The auditor should catch the error at step 5 by checking the source pages, and can ask for the remittance advice if doubt remains.",
+    "first_test": "Make up 20 sampled invoices, a supplier invoice list and one bank statement with known answers: 10 exact matches, 4 invoices covered by combined payments, 3 with differing payee names and 3 with no payment. Include TL-0482 and TL-0495 paid together as 1,865.00 to \"TL SUPPLIES\", with both on the list. As a separate check of step 2, add one number repeated within the list and one list entry with a wrong amount. Pass mark: step 2 flags only those two planted errors and does not flag TL-0482. Once they are corrected, all 17 paid invoices show the right payment among their candidates, and the 3 unpaid invoices show \"no match found\". Every amount is read correctly. After sign-off, all 20 results reach the working paper, including the 3 unmatched, and nothing is saved before sign-off."
+   },
+   "approved": true,
+   "cost": 0.20261200000000001
+  }
+ ]
+}

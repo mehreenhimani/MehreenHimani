@@ -41,3 +41,28 @@ test("a blank sign-off is sent back even if the reviewer passes it", async () =>
   assert.equal(events.filter((e) => e.sentBack).length, 1);
   assert.equal(done.approved, true);
 });
+
+// Taken from a real run: the reviewer spotted this but called it "optional" and approved the brief.
+const contradiction = "Step 4 blocks any payment from being used twice, but the example has one payment covering two invoices.";
+
+test("a contradiction is sent back even if the reviewer calls it optional and passes every check", async () => {
+  const good = load().replies.slice(3);
+  const flawed = structuredClone(good);
+  flawed[2].output.message = "All checks pass. One optional tidy-up on step 4.";
+  flawed[2].output.contradictions = [contradiction];
+  const { events, order, done } = await run([...flawed, ...good]);
+  const review = events.find((e) => e.agent === "reviewer" && e.type === "message");
+  assert.deepEqual(order, ["pm", "engineer", "reviewer", "pm", "engineer", "reviewer"]);
+  assert.equal(review.sentBack, true);
+  assert.equal(review.output.consistent.pass, false);
+  assert.match(review.output.fix_request, /used twice/);
+  assert.equal(done.approved, true);
+});
+
+test("a contradiction that is still there after one send-back is not approved", async () => {
+  const flawed = load().replies.slice(3);
+  flawed[2].output.contradictions = [contradiction];
+  const { order, done } = await run([...flawed, ...flawed]);
+  assert.equal(order.length, 6);
+  assert.equal(done.approved, false);
+});

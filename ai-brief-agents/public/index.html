@@ -12,7 +12,8 @@
   main { max-width:760px; margin:auto; padding:32px 16px 64px; }
   h1 { font-size:1.7rem; margin:0 0 4px; } h2 { font-size:1.2rem; margin:0; }
   p { margin:8px 0; } .soft { color:var(--soft); font-size:.92rem; }
-  textarea { width:100%; min-height:110px; padding:12px; font:inherit; color:inherit; background:var(--card); border:1px solid var(--soft); border-radius:8px; resize:vertical; }
+  textarea, input { width:100%; padding:12px; font:inherit; color:inherit; background:var(--card); border:1px solid var(--soft); border-radius:8px; }
+  textarea { min-height:110px; resize:vertical; }
   label { display:block; font-weight:600; margin:24px 0 6px; }
   button { font:inherit; padding:9px 18px; border-radius:8px; border:1px solid var(--main); background:var(--main); color:var(--bg); font-weight:600; cursor:pointer; margin:8px 8px 0 0; }
   button.plain { background:none; color:var(--main); } button:disabled { opacity:.5; cursor:default; }
@@ -24,20 +25,42 @@
   .tag { font-size:.88rem; font-weight:600; color:var(--soft); } .ok { color:var(--ok); } .no { color:var(--no); }
   dl { margin:12px 0 0; } dt { font-weight:600; font-size:.9rem; color:var(--soft); margin-top:10px; } dd { margin:0; }
   ol,ul { margin:4px 0; padding-left:22px; }
+  [hidden] { display:none !important; }
+  summary { cursor:pointer; font-weight:600; font-size:1.2rem; margin-top:32px; padding:6px 0; }
+  .saved { border:2px dashed var(--soft); }
+  .warn { border-left:4px solid var(--main); }
+  #log { scroll-margin-top:12px; } #log.busy { min-height:100vh; }
+  @media (max-width: 540px) {
+    main { padding:20px 14px 48px; }
+    h1 { font-size:1.45rem; }
+    button { width:100%; min-height:48px; margin-right:0; }
+    .msg, .brief { padding:14px; }
+  }
 </style>
 </head>
 <body>
 <main>
   <h1>Pain point to brief</h1>
   <p class="soft">Three AI agents turn one pain point into one reviewed brief.</p>
-  <div class="note" id="mode">Checking for an API key…</div>
-  <form id="form">
+  <div class="note" id="mode" role="status">Loading…</div>
+  <form id="unlock" hidden>
+    <label for="code">Have an access code?</label>
+    <input id="code" autocomplete="off" autocapitalize="characters" autocorrect="off" spellcheck="false" maxlength="60">
+    <button id="open">Unlock real AI</button>
+  </form>
+  <form id="form" hidden>
+    <div class="note warn"><strong>Use made-up data only.</strong> What you type is sent to Anthropic's AI (Claude) to write the brief. Don't enter real names, clients, records or anything private.</div>
     <label for="text">Paste a pain point or job description</label>
     <textarea id="text" maxlength="10000" aria-describedby="hint"></textarea>
-    <p class="soft" id="hint">Use made-up details only. Don't paste client names or real records.</p>
+    <p class="soft" id="hint">One or two sentences are enough. A run usually takes about a minute. Keep this page open.</p>
     <button id="go">Run the agents</button><button type="button" class="plain" id="example">Use the example</button>
   </form>
   <div id="log" aria-live="polite"></div>
+  <details id="saved" open>
+    <summary>Saved example</summary>
+    <div class="note saved"><strong>This is a saved example, not a live run.</strong> It was recorded earlier from a real AI run<span id="recorded"></span>. Viewing it uses no AI. All names and numbers in it are made up.</div>
+    <div id="savedLog"></div>
+  </details>
 </main>
 <script>
 const $ = (id) => document.getElementById(id);
@@ -48,48 +71,73 @@ function list(rows) { return el("dl", "", ...rows.flatMap(([k, v]) => [el("dt", 
 const steps = (s) => el("ol", "", ...s.map((x) => el("li", "", el("strong", "", x.who + ": "), x.action)));
 const signoff = (s) => `${s.who}. ${s.where}. ${s.decides}`.replace(/\.+(?=\.)/g, "");
 
-let example = "", working;
-fetch("/status").then((r) => r.json()).then((s) => {
-  example = s.example;
-  $("mode").textContent = s.live
-    ? "Real AI is on. Each run costs a little money, and the cost is shown at the end."
-    : "No API key found, so real AI is off. Only the example works, using scripted replies that show how the page behaves.";
+const post = (path, data) => fetch(path, { method: "POST", headers: { "content-type": "application/json" }, body: JSON.stringify(data) });
+let example = "", code = "", working;
+
+fetch("/example.json").then((r) => r.json()).then((saved) => {
+  example = saved.input;
+  $("recorded").textContent = ` on ${saved.recorded}`;
+  $("savedLog").append(el("p", "", el("strong", "", "What was typed in: "), saved.input));
+  saved.events.forEach((e) => show(e, $("savedLog")));
 });
+
+function setMode(s) {
+  $("form").hidden = !s.open;
+  $("unlock").hidden = s.open || s.onLaptop;
+  if (s.open) $("saved").open = false;
+  if (s.onLaptop) $("mode").textContent = s.open
+    ? "Real AI is on. Each run costs a little money, and the cost is shown at the end."
+    : "No API key found, so real AI is off. You can still read the saved example below.";
+  else if (s.open) $("mode").textContent = s.left
+    ? `Real AI is on. You have ${s.left} of ${s.each} runs left.`
+    : "There are no runs left for this code. Thank you for testing!";
+  else $("mode").textContent = s.message || "Read the saved example below, or enter an access code to run it with real AI.";
+}
+const refresh = () => post("/api/access", { code }).then((r) => r.json()).then(setMode)
+  .catch(() => setMode({ open: false, message: "Could not reach the server. Refresh the page to try again." }));
+refresh();
+$("unlock").onsubmit = async (event) => {
+  event.preventDefault();
+  code = $("code").value; $("open").disabled = true;
+  await refresh();
+  $("open").disabled = false;
+};
 $("example").onclick = () => { $("text").value = example; $("text").focus(); };
 
-function show(e) {
+function show(e, log = $("log")) {
   working?.remove();
-  if (e.type === "start") $("log").append(el("p", "tag", e.live ? "Live run with real AI" : "Scripted example, not real AI"));
-  if (e.type === "working") { working = el("p", "soft", `${names[e.agent]} is working…`); $("log").append(working); }
-  if (e.type === "error") $("log").append(el("div", "msg no", e.message));
+  if (e.type === "start") log.append(el("p", "tag", "Live run with real AI"));
+  if (e.type === "working") { working = el("p", "soft", `${names[e.agent]} is working…`); log.append(working); }
+  if (e.type === "error") log.append(el("div", "msg no", e.message));
   if (e.type === "message") {
     const o = e.output, card = el("section", "msg"); let tag = e.round === 2 ? "Second version" : "First version", cls = "tag", rows;
     if (e.agent === "pm") rows = [["Workflow", o.workflow], ["Problem", o.problem]];
     if (e.agent === "engineer") rows = [["Approach", o.approach], ["Sign-off", signoff(o.signoff)]];
     if (e.agent === "reviewer") {
       tag = e.approved ? "Approved" : e.sentBack ? "Sent back" : "Not approved"; cls += e.approved ? " ok" : " no";
-      rows = [["One workflow", o.one_workflow], ["Clear sign-off", o.signoff], ["Not generic", o.specific]].map(([k, c]) => [k, `${c.pass ? "Pass" : "Fail"}: ${c.note}`]);
+      rows = [["One workflow", o.one_workflow], ["Clear sign-off", o.signoff], ["Not generic", o.specific], ["Steps fit together", o.consistent]].map(([k, c]) => [k, `${c.pass ? "Pass" : "Fail"}: ${c.note}`]);
       if (o.fix_request && !e.approved) rows.push(["What must change", o.fix_request]);
     }
     card.append(el("div", "head", el("h2", "", names[e.agent]), el("span", cls, tag)), el("p", "", o.message), list(rows));
-    $("log").append(card);
+    log.append(card);
   }
   if (e.type === "done") {
     const b = e.brief;
-    $("log").append(el("section", "brief",
+    log.append(el("section", "brief",
       el("div", "head", el("h2", "", "The brief"), el("span", "tag " + (e.approved ? "ok" : "no"), e.approved ? "Approved by the reviewer agent" : "Not approved: still needs work")),
       list([["Workflow", b.workflow], ["Who does it today", b.user], ["Problem", b.problem], ["Made-up example", b.made_up_example], ["AI approach", b.approach], ["Steps", steps(b.steps)], ["Where a person signs off", signoff(b.signoff)], ["Main risk", b.main_risk], ["First test", b.first_test]])));
-    if (e.cost) $("log").append(el("p", "soft", `This run cost about $${e.cost.toFixed(2)}.`));
+    if (e.cost) log.append(el("p", "soft", `This run cost about $${e.cost.toFixed(2)}.`));
   }
 }
 
 $("form").onsubmit = async (event) => {
   event.preventDefault();
   $("log").replaceChildren(); $("go").disabled = true;
+  $("text").blur(); $("log").className = "busy"; $("log").scrollIntoView(); // on a phone, closes the keyboard and shows the progress
   let finished = false;
   const handle = (line) => { if (!line) return; const e = JSON.parse(line); finished ||= e.type === "done" || e.type === "error"; show(e); };
   try {
-    const res = await fetch("/run", { method: "POST", headers: { "content-type": "application/json" }, body: JSON.stringify({ text: $("text").value }) });
+    const res = await post("/api/run", { code, text: $("text").value });
     const reader = res.body.pipeThrough(new TextDecoderStream()).getReader();
     let rest = "";
     for (;;) {
@@ -99,8 +147,9 @@ $("form").onsubmit = async (event) => {
       lines.forEach(handle);
     }
   } catch { /* reported below */ }
-  if (!finished) show({ type: "error", message: "The run stopped early. Check that the program is still running, then try again." });
-  $("go").disabled = false;
+  if (!finished) show({ type: "error", message: "The run stopped early. Check your connection, then try again." });
+  $("go").disabled = false; $("log").className = "";
+  refresh();
 };
 </script>
 </body>

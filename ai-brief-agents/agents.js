@@ -49,12 +49,23 @@ A named person must sign off at one exact step, before the result is used. Say w
   reviewer: {
     name: "Reviewer",
     system: `${HOUSE_RULES}
-You are the reviewer. Judge the brief on three checks:
+You are the reviewer. Judge the brief on four checks:
 - one_workflow: it names exactly one workflow, not a department or a theme.
 - signoff: it says who signs off, at which step, and what they decide.
 - specific: it is not generic. If the brief would still make sense after swapping in a different industry or job, fail it.
+- consistent: no step contradicts another step, the sign-off, the main risk or the first test, and the steps handle the brief's own made-up example correctly.
+To judge "consistent", first walk the made-up example through every step by number, applying each rule exactly as written. List every contradiction, and every step that would block, miss or mishandle the example, in "contradictions". One entry is enough to fail the brief. Never call such a problem optional, minor or a tidy-up. Leave the list empty only if there are none, and do not list style preferences or missing extras.
 Be strict, but do not fail a check just to look thorough. If any check fails, use fix_request to say exactly what must change. Otherwise leave fix_request empty.`,
-    schema: z.object({ message: z.string(), one_workflow: check, signoff: check, specific: check, fix_request: z.string() }),
+    schema: z.object({
+      example_walkthrough: z.string().describe("The made-up example taken through each step by number, in at most 120 words"),
+      contradictions: z.array(z.string()).describe("Each contradiction or step that fails the example, one sentence each. Empty if none"),
+      message: z.string(),
+      one_workflow: check,
+      signoff: check,
+      specific: check,
+      consistent: check,
+      fix_request: z.string(),
+    }),
   },
 };
 
@@ -65,7 +76,7 @@ export function liveCaller(client = new Anthropic()) {
     const response = await client.beta.messages.parse(
       {
         model: MODEL,
-        max_tokens: 8000, // a ceiling on what any single call can cost
+        max_tokens: 5000, // caps what a call can cost, and keeps six calls inside the time limit
         thinking: { type: "adaptive" },
         output_config: { effort: "medium", format: betaZodOutputFormat(agent.schema) },
         // If a safety filter wrongly declines a request, retry it on another Claude model.
@@ -122,7 +133,14 @@ export async function runBrief(text, call, emit, signal) {
     if (!brief.workflow.trim()) review.one_workflow = { pass: false, note: "The workflow is blank." };
     if (!brief.signoff.who.trim() || !brief.signoff.where.trim()) review.signoff = { pass: false, note: "The sign-off person or step is blank." };
 
-    const approved = review.one_workflow.pass && review.signoff.pass && review.specific.pass;
+    // A listed contradiction fails the brief, even if the reviewer calls it optional.
+    const contradictions = review.contradictions.filter((c) => c.trim());
+    if (contradictions.length) {
+      review.consistent = { pass: false, note: contradictions.join(" ") };
+      review.fix_request ||= `Fix this: ${contradictions.join(" ")}`;
+    }
+
+    const approved = review.one_workflow.pass && review.signoff.pass && review.specific.pass && review.consistent.pass;
     const sentBack = !approved && round === 1;
     emit({ type: "message", agent: "reviewer", round, output: review, approved, sentBack });
     if (!sentBack) {
