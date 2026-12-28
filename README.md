@@ -18,7 +18,7 @@
 
 </div>
 
-> 13+ years across **Capgemini, Standard Chartered, UBS and Credit Suisse** — regulated financial services, payments/fraud, AML/KYC, credit risk, and hands-on LLM/RAG/multi-agent delivery. Shipped **7 AI products in 12 months** at Capgemini, identifying **$600K+** in annual savings. Fourteen products below: a latest live suite plus a regulated-fintech archive. Open them, click them, judge them.
+> 13+ years in **regulated enterprise AI and financial services** — including Standard Chartered, UBS and Credit Suisse — payments/fraud, AML/KYC, credit risk, and hands-on LLM/RAG/multi-agent delivery. Shipped **7 AI products in 12 months** with my current employer, identifying **$600K+** in annual savings. Fourteen products below: a latest live suite plus a regulated-fintech archive. Open them, click them, judge them.
 
 ---
 
@@ -76,7 +76,7 @@
 
 ## 📌 Proof points
 
-- **7 AI products / 12 months**, **$600K+** identified annual savings — Capgemini
+- **7 AI products / 12 months**, **$600K+** identified annual savings — current employer, regulated enterprise AI
 - **90–95%** estimated prospecting-time cut — QA Sales Radar · **70–80%** estimated coordination cut — automotive automation
 - **10/10** failures detected, **0** false positives — EvalForge · Reviews **74 → 85/100** — PRDForge
 - AML false positives **45% → 22%**, 2,000+ analyst hours saved/year — UBS
