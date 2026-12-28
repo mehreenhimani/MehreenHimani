@@ -1,57 +1,90 @@
-# Mehreen Himani — Senior AI Product Manager
+<div align="center">
 
-### I build AI products that prove themselves.
+# Mehreen Himani
+### Senior AI Product Manager | Data & Digital Products
+#### I build AI products that prove themselves.
 
-**0-to-1 multi-agent products · agent harnesses · evaluation harnesses · RAG grounding · guardrails · human-in-the-loop**
+**0-to-1 multi-agent products · agent harnesses · evaluation harnesses · RAG grounding · MCP tool-calling · guardrails · human-in-the-loop**
 
-Senior AI Product Manager in Stuttgart with 13+ years across Capgemini, Standard Chartered, UBS and Credit Suisse — regulated financial services, payments/fraud, AML/KYC, credit risk, and hands-on LLM/RAG/multi-agent delivery. Shipped **7 AI products in 12 months** at Capgemini, identifying **$600K+** in annual savings, with EU AI Act/GDPR controls, auditability, observability and human oversight built into the workflow — not bolted on after.
+[![Portfolio](https://img.shields.io/badge/🌐_Portfolio-mehreen--ai--portfolio.vercel.app-111827?style=for-the-badge)](https://mehreen-ai-portfolio.vercel.app)
+[![LinkedIn](https://img.shields.io/badge/LinkedIn-mehreenhimani-0A66C2?style=for-the-badge&logo=linkedin&logoColor=white)](https://linkedin.com/in/mehreenhimani)
+[![GitHub](https://img.shields.io/badge/GitHub-mehreenhimani-181717?style=for-the-badge&logo=github&logoColor=white)](https://github.com/mehreenhimani)
+[![Email](https://img.shields.io/badge/Email-himanimehreen%40gmail.com-EA4335?style=for-the-badge&logo=gmail&logoColor=white)](mailto:himanimehreen@gmail.com)
 
-🌐 **Portfolio:** https://mehreen-ai-portfolio.vercel.app  
-💼 **LinkedIn:** https://linkedin.com/in/mehreenhimani  
-📍 Stuttgart, Germany · English C1 · German B1 · Permanent residence in Germany
+📍 Stuttgart, Germany · 📱 +49-152-1516-2753 · ✉️ himanimehreen@gmail.com  
+🗣️ English C1 · German B1 · 🇩🇪 Permanent residence, Germany · Hybrid near Stuttgart / remote, English-speaking teams
+
+![AI PM](https://img.shields.io/badge/AI_Product-0--to--1-7C3AED) ![Agents](https://img.shields.io/badge/Multi--Agent-Orchestration-F59E0B) ![Evals](https://img.shields.io/badge/Evaluation-LLM--as--Judge-2563EB) ![RAG](https://img.shields.io/badge/RAG-Grounding_%26_Faithfulness-059669) ![MCP](https://img.shields.io/badge/MCP-Tool--Calling-DB2777) ![Regulated](https://img.shields.io/badge/EU_AI_Act-GDPR_·_DORA-111827)
+
+</div>
+
+> 13+ years across **Capgemini, Standard Chartered, UBS and Credit Suisse** — regulated financial services, payments/fraud, AML/KYC, credit risk, and hands-on LLM/RAG/multi-agent delivery. Shipped **7 AI products in 12 months** at Capgemini, identifying **$600K+** in annual savings. Fourteen products below: a latest live suite plus a regulated-fintech archive. Open them, click them, judge them.
 
 ---
 
-## 🚀 Live AI products
+## 🧭 Browse by category
+
+| | Category | What you will find |
+|---|---|---|
+| 🚀 | **Latest live suite** | 0-to-1 SaaS, agent harnesses, evals, RAG, MCP, SAP test intelligence |
+| 🏦 | **Regulated fintech agents** | Agentic banking, payment integrity, KYC, fraud, AML, regulatory RAG |
+| 🧪 | **Evaluation & guardrails** | Golden datasets, LLM-as-judge, faithfulness gates, human approval |
+| 🔎 | **RAG & grounded answers** | Citations, refusal thresholds, hallucination controls |
+
+---
+
+## 🚀 Latest live suite — Dec 2026
 
 | Product | What it proves | Live | Code |
 |---|---|---|---|
-| **QA Sales Radar** — 0-to-1 multi-agent orchestration, team of ~9 | Production agent harness: Scout → Qualifier → Analyst → Outreach → LLM Judge → mandatory human approval. Official German hiring-signal data → scored pipeline + judge-gated German outreach. 74 HOT / 108 WARM signals at last check; estimated **90–95%** prospecting-time reduction per lead. | [Live](https://radarsales.netlify.app) | — |
-| **PRDForge AI** — 0-to-1 B2B SaaS multi-agent PRD platform | Discover → Design → Develop → Deploy → Reviewer. 41-row 4D AI PRD + Classic 7-factor PRD, evidence vs assumptions, traceability, testable acceptance criteria, hybrid Claude routing (Sonnet/Haiku), ~$0.22/PRD, freemium €3/PRD · €9/month. External review 74 → 85/100; director-of-product review 7/10. Stripe Checkout verified in test mode. | [Live](https://prdforge-ai-gamma.vercel.app) | [GitHub](https://github.com/mehreenhimani/prdforge-ai) |
-| **EvalForge AI** — LLM evaluation pipeline | Golden datasets, deterministic evaluators, LLM-as-judge calibration, safety/faithfulness release gates, regression tracking, DeepEval/RAGAS/MLflow/LangSmith/TruLens exporters. Detected **10/10** planted chatbot failures, **0** false positives; auto-fix loop 62 → 97/100 on the tested chatbot. Stripe test checkout verified (€290 report). | [Live](https://evalforge-ai-xi.vercel.app) | [GitHub](https://github.com/mehreenhimani/evalforge-ai) |
-| **ShopNest RAG AI** — e-commerce RAG support agent | Semantic chunking, retrieval, citation-grounded answers, faithfulness scoring, refusal thresholds, hallucination controls. Live returns-policy answer with citations, faithfulness 100/100 on sample set (mock hash embeddings labelled). | [Live](https://shopnest-rag-ai.vercel.app) | [GitHub](https://github.com/mehreenhimani/shopnest-rag-ai) |
-| **ToolForge MCP Agent** — safe tool-calling agent | MCP-style tool registry with JSON schemas, role/refund limits, human approval before money moves, prompt-injection guard, trace timeline, audit log. Tests 11/11. | [Live](https://toolforge-mcp-agent.vercel.app) | [GitHub](https://github.com/mehreenhimani/toolforge-mcp-agent) |
-| **S/4HANA Migration Test Copilot** — 0-to-1 SaaS | AI test intelligence for S/4HANA migration: coverage-gap detection, regression-pack generation, failure triage, GO / CONDITIONAL GO / NO-GO cutover-readiness gating. Claude tool-use advice verified live. | [Live](https://s4hana-migration-test-copilot.vercel.app) | [GitHub](https://github.com/mehreenhimani/s4hana-migration-test-copilot) |
-| **AI Interview Coach** — PM/AI PM practice | 20 questions, timed answers, Claude rubric scoring across structure, depth, metrics, AI knowledge and communication, with gaps and improved outline. Live Claude scoring verified. | [Live](https://ai-interview-coach-sooty-omega.vercel.app) | [GitHub](https://github.com/mehreenhimani/ai-interview-coach) |
+| **QA Sales Radar** — 0-to-1 multi-agent orchestration, team ~9 | Production agent harness Scout → Qualifier → Analyst → Outreach → LLM Judge → mandatory human approval. 74 HOT / 108 WARM signals; estimated **90–95%** prospecting-time cut per lead. | [Live](https://radarsales.netlify.app) | — |
+| **PRDForge AI** — 0-to-1 B2B SaaS PRD platform | Discover → Design → Develop → Deploy → Reviewer, evidence vs assumptions, traceability, model routing ~$0.22/PRD. Reviews **74 → 85/100**, director review **7/10**. Stripe test mode verified. | [Live](https://prdforge-ai-gamma.vercel.app) | [Code](https://github.com/mehreenhimani/prdforge-ai) |
+| **EvalForge AI** — LLM evaluation pipeline | Golden datasets, deterministic evaluators, judge calibration, safety/faithfulness gates, DeepEval/RAGAS/MLflow/LangSmith/TruLens exporters. **10/10** planted failures, **0** false positives. | [Live](https://evalforge-ai-xi.vercel.app) | [Code](https://github.com/mehreenhimani/evalforge-ai) |
+| **ShopNest RAG AI** — e-commerce RAG agent | Citation-grounded answers, faithfulness scoring, refusal thresholds. Faithfulness **100/100** sample; mock hash embeddings labelled. | [Live](https://shopnest-rag-ai.vercel.app) | [Code](https://github.com/mehreenhimani/shopnest-rag-ai) |
+| **ToolForge MCP Agent** — safe tool-calling | MCP-style registry, role/refund limits, human approval before money moves, injection guard, audit log. Tests **11/11**. | [Live](https://toolforge-mcp-agent.vercel.app) | [Code](https://github.com/mehreenhimani/toolforge-mcp-agent) |
+| **S/4HANA Migration Test Copilot** — 0-to-1 SaaS | Coverage-gap detection, regression packs, failure triage, GO / CONDITIONAL GO / NO-GO cutover gating. | [Live](https://s4hana-migration-test-copilot.vercel.app) | [Code](https://github.com/mehreenhimani/s4hana-migration-test-copilot) |
+| **AI Interview Coach** — PM/AI PM practice | Timed answers, Claude rubric scoring, gaps + improved outline. Live Claude scoring verified. | [Live](https://ai-interview-coach-sooty-omega.vercel.app) | [Code](https://github.com/mehreenhimani/ai-interview-coach) |
 
-> Public-beta products are pre-revenue unless stated otherwise. Stripe integrations are verified in **test mode** — no paying users or revenue claimed. Mock components are labelled in-product.
-
----
-
-## 🧠 How I build AI products
-
-**Discovery before demo.** Find where the business is actually losing — late signals, manual hand-offs, ungrounded answers, unmeasured quality — then design the agent system around that loss.
-
-**Agent harness, not prompt soup.** Scout/qualifier/analyst/outreach/judge roles, structured outputs, model routing for cost/latency, deterministic checks around the LLM, and mandatory human approval where money, customers or regulators are involved.
-
-**Evaluation is the product.** Golden datasets, LLM-as-judge with calibration, safety/faithfulness gates, worst-case triage, regression tracking — release decisions backed by evidence, not vibes.
-
-**Regulated by design.** EU AI Act, GDPR, DORA, audit trails, observability (OpenTelemetry/Grafana), refusal thresholds and escalation paths from day one.
-
-## 🛠️ Core skills
-
-`AI product strategy` · `0-to-1 product development` · `B2B SaaS` · `multi-agent orchestration` · `agent harness design` · `evaluation harness / LLM-as-judge` · `RAG grounding & faithfulness` · `MCP-style tool calling` · `guardrails & human-in-the-loop` · `model routing & cost control` · `observability` · `golden datasets & regression gates` · `payments & fraud` · `AML/KYC` · `credit risk` · `EU AI Act / GDPR / DORA` · `roadmap, P&L & backlog governance` · `OKRs / KPIs / RICE`
-
-## 📌 Selected proof points
-
-- **7 AI products shipped in 12 months**, $600K+ identified annual savings (Capgemini)
-- **90–95%** estimated prospecting-time reduction — QA Sales Radar, live, team of ~9
-- **70–80%** estimated coordination-time reduction — automotive Jira → feature → test automation
-- **10/10** planted chatbot failures detected, **0** false positives — EvalForge AI
-- External product reviews **74 → 85/100** across three fix cycles — PRDForge AI
-- AML false positives **45% → 22%**, 2,000+ analyst hours saved annually (UBS)
-- Audit findings **−60%**, forecast cycle **5 days → 8 hours** (Standard Chartered)
+> Public betas are **pre-revenue**. Stripe checkouts are verified in **test mode** — no paying users or revenue claimed. Mock components are labelled in-product.
 
 ---
 
-*Building AI products that prove themselves — with evidence, guardrails and a human in the loop.*
+## 🏦 Regulated fintech archive — Feb–Jun 2026
+
+| Product | What it does | Proof | Links |
+|---|---|---|---|
+| **BankFlow AI** — agentic banking platform | 8-tool multi-agent orchestration, 3-layer guardrails, LLM-as-judge; EU AI Act/AML/DORA in reasoning + audit trail | Compliance inside the agent loop | [Live](https://bankflow-ai-app-deve-ox70.bolt.host) · [Code](https://github.com/mehreenhimani/bankflow-ai) |
+| **PayClear AI** — zero-trust payment integrity | Pre-execution invoice interception, IBAN verification, visual spoofing detection, composite Trust Index | Stop bad payments before execution | [Code](https://github.com/mehreenhimani/payclear-AI) |
+| **OnboardIQ** — explainable KYC triage | Auto-approve / fast-track / manual routing with full decision traceability | **−35%** manual review in pilot testing | [Live](https://kyc-onboarding-sigma.vercel.app) |
+| **PayGuard AI** — real-time payments fraud | Fraud scoring, AI explanations, analyst review queue | EU AI Act compliance score **87/100** | [Live](https://payguard-ai-sigma.vercel.app) |
+| **PulseAI** — product intelligence agents | Harvester → Analyst → Priority Engine → PRD Writer (n8n, Claude, HuggingFace) | **−80%** manual feedback analysis | [Live](https://pulseai-kohl.vercel.app) · [Code](https://github.com/mehreenhimani/pulseai) |
+| **ComplianceIQ** — AML alert triage | Risk scoring across 6 categories, confidence + plain-language reasoning | Simulation: false positives **45% → 22%**, resolution **8.4h → 4.2h** | [Live](https://complianceiq-aml-triage.vercel.app) · [Code](https://github.com/mehreenhimani/complianceiq-aml-triage) |
+| **RegCopilot** — regulatory RAG | RAG over **33,536** chunks (EU AI Act, DORA, AMLD6, GDPR), Supabase pgvector, citations + audit trail | **82%** golden-question accuracy | [Live](https://regcopilot.lovable.app) · [Code](https://github.com/mehreenhimani/regcopilot) |
+
+---
+
+## 🧠 How I build
+
+**Discovery before demo** — find where the business is losing: late signals, manual hand-offs, ungrounded answers, unmeasured quality.  
+**Agent harness, not prompt soup** — roles, structured outputs, model routing, deterministic checks, mandatory human approval where money/customers/regulators are involved.  
+**Evaluation is the product** — golden datasets, judge calibration, safety/faithfulness gates, regression tracking.  
+**Regulated by design** — EU AI Act, GDPR, DORA, audit trails, observability, refusal thresholds, escalation paths.
+
+## 🛠️ Stack & skills
+
+`AI product strategy` · `0-to-1` · `B2B SaaS` · `multi-agent orchestration` · `agent harness` · `evaluation harness` · `LLM-as-judge` · `RAG grounding` · `MCP tool-calling` · `guardrails` · `human-in-the-loop` · `model routing` · `observability` · `payments & fraud` · `AML/KYC` · `credit risk` · `EU AI Act / GDPR / DORA` · `roadmap · P&L · OKRs · RICE` · `Python · SQL · APIs` · `Scrum · SAFe`
+
+## 📌 Proof points
+
+- **7 AI products / 12 months**, **$600K+** identified annual savings — Capgemini
+- **90–95%** estimated prospecting-time cut — QA Sales Radar · **70–80%** estimated coordination cut — automotive automation
+- **10/10** failures detected, **0** false positives — EvalForge · Reviews **74 → 85/100** — PRDForge
+- AML false positives **45% → 22%**, 2,000+ analyst hours saved/year — UBS
+- Audit findings **−60%**, forecast cycle **5 days → 8 hours** — Standard Chartered
+
+<div align="center">
+
+### Building AI products that prove themselves — with evidence, guardrails and a human in the loop.
+[Portfolio](https://mehreen-ai-portfolio.vercel.app) · [LinkedIn](https://linkedin.com/in/mehreenhimani) · [Email](mailto:himanimehreen@gmail.com) · +49-152-1516-2753
+
+</div>
