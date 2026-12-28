@@ -4,7 +4,7 @@
 ### Senior AI Product Manager | Data & Digital Products
 #### I build AI products that prove themselves.
 
-**0-to-1 multi-agent products · agent harnesses · evaluation harnesses · RAG grounding · MCP tool-calling · guardrails · human-in-the-loop**
+**0-to-1 multi-agent products · agent harnesses · evaluation harnesses · RAG grounding · MCP tool-calling · voice/browser agents · guardrails · human-in-the-loop**
 
 [![Portfolio](https://img.shields.io/badge/🌐_Portfolio-mehreen--ai--portfolio.vercel.app-111827?style=for-the-badge)](https://mehreen-ai-portfolio.vercel.app)
 [![LinkedIn](https://img.shields.io/badge/LinkedIn-mehreenhimani-0A66C2?style=for-the-badge&logo=linkedin&logoColor=white)](https://linkedin.com/in/mehreenhimani)
@@ -18,7 +18,7 @@
 
 </div>
 
-> 13+ years in **regulated enterprise AI and financial services** — including Standard Chartered, UBS and Credit Suisse — payments/fraud, AML/KYC, credit risk, and hands-on LLM/RAG/multi-agent delivery. Shipped **7 AI products in 12 months** with my current employer, identifying **$600K+** in annual savings. Fourteen products below: a latest live suite plus a regulated-fintech archive. Open them, click them, judge them.
+> 13+ years in **regulated enterprise AI and financial services** — including Standard Chartered, UBS and Credit Suisse — payments/fraud, AML/KYC, credit risk, and hands-on LLM/RAG/multi-agent delivery. Shipped **7 AI products in 12 months** with my current employer, identifying **$600K+** in annual savings. Fifteen products below: a latest live suite plus a regulated-fintech archive. Open them, click them, judge them.
 
 ---
 
@@ -26,7 +26,7 @@
 
 | | Category | What you will find |
 |---|---|---|
-| 🚀 | **Latest live suite** | 0-to-1 SaaS, agent harnesses, evals, RAG, MCP, SAP test intelligence |
+| 🚀 | **Latest live suite** | 0-to-1 SaaS, agent harnesses, evals, RAG, MCP, SAP test intelligence, voice/browser research |
 | 🏦 | **Regulated fintech agents** | Agentic banking, payment integrity, KYC, fraud, AML, regulatory RAG |
 | 🧪 | **Evaluation & guardrails** | Golden datasets, LLM-as-judge, faithfulness gates, human approval |
 | 🔎 | **RAG & grounded answers** | Citations, refusal thresholds, hallucination controls |
@@ -43,6 +43,7 @@
 | **ShopNest RAG AI** — e-commerce RAG agent | Citation-grounded answers, faithfulness scoring, refusal thresholds. Faithfulness **100/100** sample; mock hash embeddings labelled. | [Live](https://shopnest-rag-ai.vercel.app) | [Code](https://github.com/mehreenhimani/shopnest-rag-ai) |
 | **ToolForge MCP Agent** — safe tool-calling | MCP-style registry, role/refund limits, human approval before money moves, injection guard, audit log. Tests **11/11**. | [Live](https://toolforge-mcp-agent.vercel.app) | [Code](https://github.com/mehreenhimani/toolforge-mcp-agent) |
 | **S/4HANA Migration Test Copilot** — 0-to-1 SaaS | Coverage-gap detection, regression packs, failure triage, GO / CONDITIONAL GO / NO-GO cutover gating. | [Live](https://s4hana-migration-test-copilot.vercel.app) | [Code](https://github.com/mehreenhimani/s4hana-migration-test-copilot) |
+| **Voice Browser Research Agent** — voice + browser research | Speak/type a task → visible plan → read-only public web search → cited comparison table, spoken summary and CSV export. Safety gate blocks login/purchase/booking/form/email/deletion tasks; mock fallback labelled. | [Live](https://voice-browser-agent.vercel.app) | [Code](https://github.com/mehreenhimani/voice-browser-agent) |
 | **AI Interview Coach** — PM/AI PM practice | Timed answers, Claude rubric scoring, gaps + improved outline. Live Claude scoring verified. | [Live](https://ai-interview-coach-sooty-omega.vercel.app) | [Code](https://github.com/mehreenhimani/ai-interview-coach) |
 
 > Public betas are **pre-revenue**. Stripe checkouts are verified in **test mode** — no paying users or revenue claimed. Mock components are labelled in-product.
@@ -72,7 +73,7 @@
 
 ## 🛠️ Stack & skills
 
-`AI product strategy` · `0-to-1` · `B2B SaaS` · `multi-agent orchestration` · `agent harness` · `evaluation harness` · `LLM-as-judge` · `RAG grounding` · `MCP tool-calling` · `guardrails` · `human-in-the-loop` · `model routing` · `observability` · `payments & fraud` · `AML/KYC` · `credit risk` · `EU AI Act / GDPR / DORA` · `roadmap · P&L · OKRs · RICE` · `Python · SQL · APIs` · `Scrum · SAFe`
+`AI product strategy` · `0-to-1` · `B2B SaaS` · `multi-agent orchestration` · `agent harness` · `evaluation harness` · `LLM-as-judge` · `RAG grounding` · `MCP tool-calling` · `voice/browser agents` · `guardrails` · `human-in-the-loop` · `model routing` · `observability` · `payments & fraud` · `AML/KYC` · `credit risk` · `EU AI Act / GDPR / DORA` · `roadmap · P&L · OKRs · RICE` · `Python · SQL · APIs` · `Scrum · SAFe`
 
 ## 📌 Proof points
 
