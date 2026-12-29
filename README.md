@@ -6,7 +6,7 @@
 
 **0-to-1 multi-agent products · agent harnesses · evaluation harnesses · RAG grounding · MCP tool-calling · voice/browser agents · access-control RAG · guardrails · human-in-the-loop**
 
-[![Portfolio](https://img.shields.io/badge/🌐_Portfolio-mehreen--ai--portfolio.vercel.app-111827?style=for-the-badge)](https://mehreen-ai-portfolio.vercel.app)
+[![Portfolio](https://img.shields.io/badge/Portfolio-mehreen--ai--portfolio.vercel.app-111827?style=for-the-badge)](https://mehreen-ai-portfolio.vercel.app)
 [![LinkedIn](https://img.shields.io/badge/LinkedIn-mehreenhimani-0A66C2?style=for-the-badge&logo=linkedin&logoColor=white)](https://linkedin.com/in/mehreenhimani)
 [![GitHub](https://img.shields.io/badge/GitHub-mehreenhimani-181717?style=for-the-badge&logo=github&logoColor=white)](https://github.com/mehreenhimani)
 [![Email](https://img.shields.io/badge/Email-himanimehreen%40gmail.com-EA4335?style=for-the-badge&logo=gmail&logoColor=white)](mailto:himanimehreen@gmail.com)
@@ -14,7 +14,7 @@
 📍 Stuttgart, Germany · 📱 +49-152-1516-2753 · ✉️ himanimehreen@gmail.com  
 🗣️ English C1 · German B1 · 🇩🇪 Permanent residence, Germany · Hybrid near Stuttgart / remote, English-speaking teams
 
-![AI PM](https://img.shields.io/badge/AI_Product-0--to--1-7C3AED) ![Agents](https://img.shields.io/badge/Multi--Agent-Orchestration-F59E0B) ![Evals](https://img.shields.io/badge/Evaluation-LLM--as--Judge-2563EB) ![RAG](https://img.shields.io/badge/RAG-Grounding_%26_Faithfulness-059669) ![MCP](https://img.shields.io/badge/MCP-Tool--Calling-DB2777) ![Regulated](https://img.shields.io/badge/EU_AI_Act-GDPR_·_DORA-111827)
+[![AI Product 0-to-1](https://img.shields.io/badge/AI_Product-0--to--1-7C3AED)](https://mehreen-ai-portfolio.vercel.app) [![Multi-Agent Orchestration](https://img.shields.io/badge/Multi--Agent-Orchestration-F59E0B)](https://radarsales.netlify.app) [![Evaluation LLM-as-Judge](https://img.shields.io/badge/Evaluation-LLM--as--Judge-2563EB)](https://evalforge-ai-xi.vercel.app) [![RAG Grounding and Faithfulness](https://img.shields.io/badge/RAG-Grounding_%26_Faithfulness-059669)](https://shopnest-rag-ai.vercel.app) [![MCP Tool-Calling](https://img.shields.io/badge/MCP-Tool--Calling-DB2777)](https://toolforge-mcp-agent.vercel.app) [![EU AI Act GDPR DORA](https://img.shields.io/badge/EU_AI_Act-GDPR_%2B_DORA-111827)](https://vaultrag-enterprise-access.vercel.app)
 
 </div>
 
@@ -61,7 +61,7 @@
 | **PayClear AI** — zero-trust payment integrity (GitHub only, no live demo) | Pre-execution invoice interception, IBAN verification, visual spoofing detection, composite Trust Index | Stop bad payments before execution | [Code](https://github.com/mehreenhimani/payclear-AI) |
 | **OnboardIQ** — explainable KYC triage | Auto-approve / fast-track / manual routing with full decision traceability | **−35%** manual review in pilot testing | [Live](https://kyc-onboarding-sigma.vercel.app) |
 | **PayGuard AI** — real-time payments fraud | Fraud scoring, AI explanations, analyst review queue | EU AI Act compliance score **87/100** | [Live](https://payguard-ai-sigma.vercel.app) |
-| **PulseAI** — product intelligence agents (live demo, counters currently empty) | Harvester → Analyst → Priority Engine → PRD Writer (n8n, Claude, HuggingFace) | **−80%** manual feedback analysis (CV claim; live counters empty) | [Live](https://pulseai-kohl.vercel.app) · [Code](https://github.com/mehreenhimani/pulseai) |
+| **PulseAI** — product intelligence agents (live demo, counters currently empty) | Harvester → Analyst → Priority Engine → PRD Writer (n8n, Claude, HuggingFace) | Live counters empty — no impact claim until sample data is restored | [Live](https://pulseai-kohl.vercel.app) · [Code](https://github.com/mehreenhimani/pulseai) |
 | **ComplianceIQ** — AML alert triage | Risk scoring across 6 categories, confidence + plain-language reasoning | Simulation: false positives **45% → 22%**, resolution **8.4h → 4.2h** | [Live](https://complianceiq-aml-triage.vercel.app) · [Code](https://github.com/mehreenhimani/complianceiq-aml-triage) |
 | **RegCopilot** — regulatory RAG | RAG over **33,536** chunks (EU AI Act, DORA, AMLD6, GDPR), Supabase pgvector, citations + audit trail | **82%** golden-question accuracy | [Live](https://regcopilot.lovable.app) · [Code](https://github.com/mehreenhimani/regcopilot) |
 
