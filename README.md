@@ -7,8 +7,7 @@
 **0-to-1 multi-agent products · agent harnesses · evaluation harnesses · RAG grounding · MCP-style tool-calling · voice/browser agents · access-control RAG · guardrails · human-in-the-loop**
 
 [![Portfolio](https://img.shields.io/badge/Portfolio-mehreen--ai--portfolio.vercel.app-111827?style=for-the-badge)](https://mehreen-ai-portfolio.vercel.app)
-[![LinkedIn](https://img.shields.io/badge/LinkedIn-mehreenhimani-0A66C2?style=for-the-badge&logo=linkedin&logoColor=white)](https://linkedin.com/in/mehreenhimani)
-[![GitHub](https://img.shields.io/badge/GitHub-mehreenhimani-181717?style=for-the-badge&logo=github&logoColor=white)](https://github.com/mehreenhimani)
+[![LinkedIn](https://img.shields.io/badge/LinkedIn-mehreenhimani-0A66C2?style=for-the-badge&logo=linkedin&logoColor=white)](https://linkedin.com/in/mehreenhimani)[![GitHub](https://img.shields.io/badge/GitHub-mehreenhimani-181717?style=for-the-badge&logo=github&logoColor=white)](https://github.com/mehreenhimani)
 [![Email](https://img.shields.io/badge/Email-himanimehreen%40gmail.com-EA4335?style=for-the-badge&logo=gmail&logoColor=white)](mailto:himanimehreen@gmail.com)
 
 📍 Stuttgart, Germany · 📱 +49-152-1516-2753 · ✉️ himanimehreen@gmail.com  
@@ -18,7 +17,7 @@
 
 </div>
 
-> 13+ years in **regulated enterprise AI and financial services** — including Standard Chartered, UBS and Credit Suisse — payments/fraud, AML/KYC, credit risk, and hands-on LLM/RAG/multi-agent delivery. With my current employer I lead QA Sales Radar, a live multi-agent product (team ~9). Independently, outside employer work, I built a **15-product AI portfolio**: 8 latest live public-beta products plus a 7-product regulated-fintech archive (6 live demos, 1 GitHub-only). Sixteen products below including QA Sales Radar — 15 link to a live product/demo and PayClear AI is GitHub-only. Open them, click them, judge them.
+> 13+ years in **regulated enterprise AI and financial services** — including Standard Chartered, UBS and Credit Suisse — payments/fraud, AML/KYC, credit risk, and hands-on LLM/RAG/multi-agent delivery. With my current employer I lead QA Sales Radar, a live multi-agent product (team ~9). Independently, outside employer work, I built a **16-product AI portfolio**: 9 latest live public-beta products plus a 7-product regulated-fintech archive (6 live demos, 1 GitHub-only). Seventeen products below including QA Sales Radar — 16 link to a live product/demo and PayClear AI is GitHub-only. Open them, click them, judge them.
 
 ---
 
@@ -26,7 +25,7 @@
 
 | | Category | What you will find |
 |---|---|---|
-| 🚀 | **Latest live suite** | QA Sales Radar (current employer) + 8 independent public betas: 0-to-1 SaaS, agent harnesses, evals, RAG, MCP-style tools, SAP test intelligence, voice/browser research, access-control RAG |
+| 🚀 | **Latest live suite** | QA Sales Radar (current employer) + 9 independent public betas: 0-to-1 SaaS, agent harnesses, evals, RAG, MCP-style tools, SAP test intelligence, voice/browser research, access-control RAG |
 | 🏦 | **Regulated fintech archive** | 7 independent products: agentic banking, payment integrity, KYC, fraud, AML, regulatory RAG (6 live demos, 1 GitHub-only) |
 | 🧪 | **Evaluation & guardrails** | Golden datasets, LLM-as-judge, faithfulness gates, human approval |
 | 🔎 | **RAG & grounded answers** | Citations, refusal thresholds, permission filtering, hallucination controls |
@@ -35,7 +34,7 @@
 
 ## 🚀 Latest live suite — Dec 2026
 
-> **QA Sales Radar is my current-employer product. The other eight are independent live public betas, built outside employer work and pre-revenue** — Stripe checkouts below are test mode only, and mock/sample components are labelled.
+> **QA Sales Radar is my current-employer product. The other nine are independent live public betas, built outside employer work and pre-revenue** — Stripe checkouts below are test mode only, and mock/sample components are labelled.
 
 | Product | What it proves | Live | Code |
 |---|---|---|---|
@@ -47,7 +46,8 @@
 | **S/4HANA Migration Test Copilot** — independent public beta · 0-to-1 SaaS | Coverage-gap detection, regression packs, failure triage, GO / CONDITIONAL GO / NO-GO cutover gating. Fictional sample data; no live SAP integration claimed. €490/report and €149/month/programme are pricing hypotheses, not charging. | [Live](https://s4hana-migration-test-copilot.vercel.app) | [Code](https://github.com/mehreenhimani/s4hana-migration-test-copilot) |
 | **Voice Browser Research Agent** — independent public beta · voice + browser research | Speak/type a task → visible plan → read-only public web search → cited comparison table, spoken summary and CSV export. Safety gate blocks login/purchase/booking/form/email/deletion tasks; mock fallback labelled; microphone capture not yet verified in live checks (typed fallback works). | [Live](https://voice-browser-agent.vercel.app) | [Code](https://github.com/mehreenhimani/voice-browser-agent) |
 | **VaultRAG — Enterprise Access-Control RAG** — independent public beta | Permission filter **before** scoring: restricted chunks never ranked or sent to the model; generic non-leaking refusals; citations; audit log. Live leak tests **15/15**, 0 restricted chunks returned; 41/41 tests. Demo identities (no real auth claimed); live in labelled extractive **mock mode — no Anthropic key** configured. | [Live](https://vaultrag-enterprise-access.vercel.app) | [Code](https://github.com/mehreenhimani/vaultrag-enterprise-access) |
-| **AI Interview Coach** — independent public beta · PM/AI PM practice | Timed answers, Claude rubric scoring, gaps + improved outline. Live Claude scoring verified (strong sample 68/100); €9–19/month hypothesis, not charging; mock fallback labelled. | [Live](https://ai-interview-coach-sooty-omega.vercel.app) | [Code](https://github.com/mehreenhimani/ai-interview-coach) |
+| **Marketplace Connector Hub AI** - independent public beta | Simulated channels - no real marketplace API; fictional sample data, honest labels | [Live](https://marketplace-connector-hub-ai.vercel.app) | [Code](https://github.com/mehreenhimani/marketplace-connector-hub-ai)
+|  **AI Interview Coach** — independent public beta · PM/AI PM practice | Timed answers, Claude rubric scoring, gaps + improved outline. Live Claude scoring verified (strong sample 68/100); €9–19/month hypothesis, not charging; mock fallback labelled. | [Live](https://ai-interview-coach-sooty-omega.vercel.app) | [Code](https://github.com/mehreenhimani/ai-interview-coach) |
 
 > Independent public betas are **pre-revenue**. Stripe checkouts are verified in **test mode** only — no paying users or revenue claimed. Mock/sample components are labelled in-product and above.
 
@@ -82,7 +82,7 @@
 
 ## 📌 Proof points
 
-- **15-product independent AI portfolio** built outside employer work (8 latest live public betas + 7-product regulated-fintech archive), plus QA Sales Radar with my current employer
+- **16-product independent AI portfolio** built outside employer work (9 latest live public betas + 7-product regulated-fintech archive), plus QA Sales Radar with my current employer - 17 products in total
 - **90–95%** estimated prospecting-time cut — QA Sales Radar (current employer) · **70–80%** estimated coordination cut — current-employer automotive automation (both estimates, not measured)
 - **15/15** leak cases blocked, **0** restricted chunks returned — VaultRAG (mock mode, demo identities)
 - **10/10** failures detected, **0** false positives — EvalForge · Strict reviews **74 → 82 → 85/100** — PRDForge
